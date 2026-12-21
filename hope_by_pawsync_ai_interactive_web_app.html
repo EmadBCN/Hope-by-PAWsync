@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hope by PawSync AI — Barcelona Cat Adoption Lounge & Specialty Coffee</title>
+  <meta name="description" content="Come for the coffee. Meet your best friend. Book a 60-minute Coffee Date with one of 15 pre-vetted shelter cats matched by PawSync AI at Hope Lounge in Barcelona." />
+  <meta name="theme-color" content="#FAF6F0" />
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#EFE9E0',
+            espresso: '#2D1E17',
+            terracotta: '#C86D51',
+            'terracotta-dark': '#B15A40',
+            sage: '#6F8F72',
+            'sage-light': '#E6EFE7',
+            'terracotta-light': '#F9EBE6',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF6F0;
+      color: #2D1E17;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF6F0;
+      color: #2D1E17;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .font-serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    /* Smooth view transitions */
+    .view-section {
+      display: none;
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Hide scrollbars cleanly for horizontal carousels */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Swipe card animations */
+    .swipe-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    .swipe-left {
+      transform: translateX(-120%) rotate(-14deg) !important;
+      opacity: 0 !important;
+    }
+    .swipe-right {
+      transform: translateX(120%) rotate(14deg) !important;
+      opacity: 0 !important;
+    }
+    /* Custom subtle grain texture overlay */
+    .soft-shadow {
+      box-shadow: 0 12px 32px -12px rgba(45, 30, 23, 0.12);
+    }
+    .card-shadow {
+      box-shadow: 0 6px 20px -8px rgba(45, 30, 23, 0.08);
+    }
+    /* Safe area bottom padding for mobile PWA */
+    .pb-safe {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP HEADER                                         -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-2xl bg-espresso text-cream flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+            <line x1="6" y1="1" x2="6" y2="4"></line>
+            <line x1="10" y1="1" x2="10" y2="4"></line>
+            <line x1="14" y1="1" x2="14" y2="4"></line>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg tracking-tight text-espresso block">Hope</span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-sage block -mt-0.5">by PawSync AI</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-sand/80 p-1 rounded-full border border-espresso/5">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Home</button>
+        <button data-nav="match" onclick="navigateTo('match')" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5">
+          Match
+          <span id="desktop-match-badge" class="hidden bg-terracotta text-cream text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button data-nav="book" onclick="navigateTo('book')" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Book</button>
+        <button data-nav="hope" onclick="navigateTo('hope')" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Hope Lounge</button>
+        <button data-nav="shelters" onclick="navigateTo('shelters')" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Shelters &amp; Health</button>
+      </nav>
+
+      <!-- Right Action -->
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('book')" class="bg-terracotta hover:bg-terracotta-dark text-cream text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all shadow-sm hover:shadow active:scale-95">
+          Book €12 Date
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT CONTAINER                                    -->
+  <!-- ========================================================= -->
+  <main class="flex-1 pb-safe md:pb-16">
+
+    <!-- ======================================================= -->
+    <!-- VIEW 1: HOME                                            -->
+    <!-- ======================================================= -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero Section -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-12 pb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-light text-sage text-xs font-bold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+              BARCELONA • 15 PRE-VETTED SHELTER CATS
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight text-espresso">
+              Come for the coffee.<br />
+              <span class="italic text-terracotta">Meet your best friend.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-espresso/80 leading-relaxed max-w-xl">
+              Book a 60-minute <strong>Coffee Date</strong> with one of 15 social, pre-vetted shelter cats matched to your vibe by <strong>PawSync AI</strong>—inside Hope, Barcelona’s warmest, zero-guilt specialty coffee lounge.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button onclick="navigateTo('match')" class="bg-terracotta hover:bg-terracotta-dark text-cream font-semibold px-6 py-3.5 rounded-2xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 active:scale-95">
+                <span>Take the 30-Sec Quiz</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+              <button onclick="scrollToRoster()" class="bg-transparent border-2 border-espresso/20 hover:border-espresso/50 text-espresso font-semibold px-6 py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 active:scale-95">
+                <span>Meet the 15 Cats</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-medium text-espresso/65">
+              <span class="flex items-center gap-1.5">☕ Specialty Coffee Included</span>
+              <span class="flex items-center gap-1.5">⚡ 48-Hr Fast-Track Adoption</span>
+              <span class="flex items-center gap-1.5">💛 60+ Walk-In Seats</span>
+            </div>
+          </div>
+
+          <!-- Hero Visual -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-[28px] overflow-hidden soft-shadow aspect-[4/3] sm:aspect-[16/11] bg-sand">
+              <img
+                src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1200&q=85"
+                alt="Bill, a cozy orange and white cat relaxing at Hope Lounge Barcelona"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/900x650/EFE9E0/2D1E17?text=Hope+Lounge+Barcelona'"
+              />
+              <!-- Floating Wingman Preview Card -->
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-80 bg-cream/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-espresso/10">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-bold text-sage bg-sage-light px-2.5 py-0.5 rounded-full">96% AI MATCH</span>
+                  <span class="text-[11px] font-medium text-espresso/60">Sunny Window Spot</span>
+                </div>
+                <p class="font-serif font-bold text-lg text-espresso">Meet Bill, 3 yrs</p>
+                <p class="text-xs text-espresso/75 mt-0.5">“Professional napper &amp; cuddle buddy. Eats like a king—keep your wallet ready!”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step How It Works Strip -->
+      <div class="bg-sand/70 border-y border-espresso/10 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="text-center mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Zero Pressure • All Warmth</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">How a Coffee Date Works</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-cream rounded-3xl p-6 card-shadow border border-espresso/5">
+              <div class="w-10 h-10 rounded-2xl bg-sage-light text-sage font-serif font-bold text-lg flex items-center justify-center mb-4">1</div>
+              <h3 class="font-serif font-bold text-xl mb-1.5">Match in 30 Seconds</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed">Answer 4 fun lifestyle questions. Our <strong>AI Cat Wingman</strong> introduces you to the cats whose vibe fits your life—no boring forms.</p>
+            </div>
+            <div class="bg-cream rounded-3xl p-6 card-shadow border border-espresso/5">
+              <div class="w-10 h-10 rounded-2xl bg-terracotta-light text-terracotta font-serif font-bold text-lg flex items-center justify-center mb-4">2</div>
+              <h3 class="font-serif font-bold text-xl mb-1.5">The €12 Coffee Date</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed">Relax for 60 minutes with <strong>1 specialty drink included</strong> (chosen fresh at the bar) and hygiene-controlled artisanal pastries.</p>
+            </div>
+            <div class="bg-cream rounded-3xl p-6 card-shadow border border-espresso/5">
+              <div class="w-10 h-10 rounded-2xl bg-espresso text-cream font-serif font-bold text-lg flex items-center justify-center mb-4">3</div>
+              <h3 class="font-serif font-bold text-xl mb-1.5">Make It Official</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed">Fell in love? Complete our quick screening form for a <strong>48-hour fast-track approval</strong> with our single partner shelter—zero bureaucracy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Today & Full 15-Cat Roster -->
+      <div id="roster-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sage">Live Foster Showroom</span>
+            <h2 class="font-serif text-3xl font-bold mt-1">Featured Cats Today</h2>
+            <p class="text-sm text-espresso/70 mt-1">15 pre-vetted, social cats rotating from our Barcelona partner shelter.</p>
+          </div>
+          <!-- Filter Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="filterRoster('all')" data-filter="all" class="filter-chip bg-espresso text-cream text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap transition-all">All (15)</button>
+            <button onclick="filterRoster('Available')" data-filter="Available" class="filter-chip bg-sand text-espresso text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap transition-all">Available</button>
+            <button onclick="filterRoster('Reserved')" data-filter="Reserved" class="filter-chip bg-sand text-espresso text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap transition-all">Reserved</button>
+            <button onclick="filterRoster('Lap Cat')" data-filter="Lap Cat" class="filter-chip bg-sand text-espresso text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap transition-all">Lap Cats</button>
+          </div>
+        </div>
+
+        <div id="home-cat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- Why Hope? Grandma Ragaa Origin Story Band -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+        <div class="bg-espresso text-cream rounded-[32px] p-7 sm:p-12 relative overflow-hidden soft-shadow">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream/10 text-cream/90 text-xs font-semibold">
+                <span>Why “Hope”? • رجاء</span>
+              </div>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                Named after Grandma Ragaa—still feeding cats at age 90.
+              </h2>
+              <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+                <strong>Hope</strong> is the English translation of <strong>Ragaa (رجاء)</strong>, my grandmother’s name. She has never lived a single day in a house without cats—and even today at 90 years old, she still walks out every morning to feed the neighborhood strays on her way to church.
+              </p>
+              <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+                We built Hope by PawSync AI to bring that exact same quiet, unconditional warmth to Barcelona: a place that feels like a sunlit living room, never a rule-heavy shelter.
+              </p>
+              <button onclick="navigateTo('hope')" class="inline-flex items-center gap-2 text-terracotta-light hover:text-cream font-semibold text-sm pt-1 transition-colors">
+                <span>Read the full story &amp; see the coffee menu</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl overflow-hidden border border-cream/15 aspect-[4/3] bg-espresso/50">
+                <img
+                  src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
+                  alt="Warm specialty coffee pour at Hope Lounge"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/700x525/2D1E17/FAF6F0?text=Specialty+Coffee'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Senior-Friendly (60+) Quiet Hours Banner -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+        <div class="bg-sage-light border border-sage/25 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 text-sage font-bold text-xs uppercase tracking-wider">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Senior-Friendly (60+) Quiet Hours
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso">No smartphone needed. Always welcome.</h3>
+            <p class="text-sm text-espresso/80 leading-relaxed">
+              We reserve <strong>2 seats every hour</strong> for walk-in neighbors (60+ welcome) and keep <strong>large-print Match Cards</strong> right at the coffee bar. Our hosts will happily tap the 4 questions with you over a warm flat white during calm Weekday Morning Quiet Hours (Tue–Thu, 10:00–12:00).
+            </p>
+          </div>
+          <button onclick="navigateTo('book')" class="shrink-0 bg-sage hover:opacity-90 text-cream font-semibold text-sm px-6 py-3 rounded-2xl transition-all shadow-sm">
+            See Quiet Hours Slots
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 2: AI WINGMAN QUIZ & SWIPE DECK                    -->
+    <!-- ======================================================= -->
+    <section id="view-match" class="view-section">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+        <!-- Header -->
+        <div class="text-center mb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-sage">PawSync AI • Cat Wingman</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Find Your Purrfect Match</h1>
+          <p class="text-sm text-espresso/75 mt-1">No typing needed. Just tap your vibe and swipe through our 15 cats.</p>
+        </div>
+
+        <!-- Mode Tabs inside Match View -->
+        <div class="flex justify-center mb-6">
+          <div class="inline-flex bg-sand p-1 rounded-full border border-espresso/10">
+            <button id="match-tab-quiz" onclick="switchMatchMode('quiz')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream transition-all">4-Question Quiz</button>
+            <button id="match-tab-swipe" onclick="switchMatchMode('swipe')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-espresso transition-all">Swipe Deck (<span id="swipe-count-label">15</span>)</button>
+          </div>
+        </div>
+
+        <!-- QUIZ CONTAINER -->
+        <div id="quiz-container" class="bg-sand rounded-[32px] p-6 sm:p-8 card-shadow border border-espresso/5">
+          <!-- Progress Bar -->
+          <div class="flex items-center justify-between text-xs font-semibold text-espresso/60 mb-2">
+            <span id="quiz-step-label">Question 1 of 4</span>
+            <span id="quiz-percent-label">25%</span>
+          </div>
+          <div class="w-full h-2 bg-cream rounded-full overflow-hidden mb-6">
+            <div id="quiz-progress-bar" class="h-full bg-terracotta rounded-full transition-all duration-300" style="width: 25%;"></div>
+          </div>
+
+          <!-- Dynamic Question Area -->
+          <div id="quiz-question-box"></div>
+
+          <!-- Back button -->
+          <div class="flex items-center justify-between mt-6 pt-4 border-t border-espresso/10">
+            <button id="quiz-back-btn" onclick="prevQuizStep()" class="text-sm font-semibold text-espresso/60 hover:text-espresso disabled:opacity-30" disabled>← Back</button>
+            <button onclick="switchMatchMode('swipe')" class="text-xs font-semibold text-sage hover:underline">Skip to swipe deck →</button>
+          </div>
+        </div>
+
+        <!-- QUIZ RESULT CONTAINER -->
+        <div id="quiz-result-container" class="hidden space-y-6">
+          <!-- Dynamically populated top match card -->
+        </div>
+
+        <!-- TINDER-STYLE SWIPE DECK -->
+        <div id="swipe-container" class="hidden">
+          <div class="relative max-w-sm mx-auto">
+            <div id="swipe-card-stack" class="relative h-[470px] w-full">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="swipe-controls" class="flex items-center justify-center gap-6 mt-6">
+              <button onclick="handleSwipe('left')" aria-label="Pass" class="w-16 h-16 rounded-full bg-cream border-2 border-espresso/15 text-espresso/70 hover:border-espresso hover:text-espresso shadow-md flex items-center justify-center transition-all active:scale-90">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+              <button onclick="openCurrentSwipeProfile()" aria-label="View Profile" class="w-12 h-12 rounded-full bg-sand border border-espresso/15 text-espresso hover:bg-espresso hover:text-cream shadow-sm flex items-center justify-center transition-all active:scale-90" title="View full profile">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+              </button>
+              <button onclick="handleSwipe('right')" aria-label="Match" class="w-16 h-16 rounded-full bg-terracotta text-cream hover:bg-terracotta-dark shadow-lg flex items-center justify-center transition-all active:scale-90">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </button>
+            </div>
+
+            <!-- Saved Matches Strip -->
+            <div id="saved-matches-strip" class="mt-8 bg-sand rounded-3xl p-4 border border-espresso/5">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-serif font-bold text-sm">Your Coffee Date Shortlist</h4>
+                <span id="shortlist-count" class="text-xs font-bold text-sage">0 saved</span>
+              </div>
+              <div id="shortlist-avatars" class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs text-espresso/60 py-1">
+                Swipe right on cats you'd love to meet over coffee!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 3: BOOKING & CHECKOUT                              -->
+    <!-- ======================================================= -->
+    <section id="view-book" class="view-section">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">€12 Flat Pass • 1 Drink Included</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Book Your Coffee Date</h1>
+          <p class="text-sm text-espresso/75 mt-1">Choose your 60-minute slot. You’ll pick your actual specialty drink fresh at the bar.</p>
+        </div>
+
+        <div id="booking-form-wrapper" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Form Steps -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Step 1: Date & Time -->
+            <div class="bg-sand rounded-3xl p-6 card-shadow border border-espresso/5">
+              <h2 class="font-serif font-bold text-xl mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-espresso text-cream text-xs flex items-center justify-center font-sans">1</span>
+                Select Date &amp; 60-Min Slot
+              </h2>
+              <div class="mb-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso/60 mb-1.5">Date</label>
+                <input id="book-date" type="date" onchange="updateBookingSummary()" class="w-full bg-cream border border-espresso/15 rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-terracotta" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-espresso/60">Available Slots</label>
+                  <span class="text-[11px] font-semibold text-sage">+2 seats/hr held for 60+ walk-ins</span>
+                </div>
+                <div id="time-slot-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Guests & Optional Cat Preference -->
+            <div class="bg-sand rounded-3xl p-6 card-shadow border border-espresso/5">
+              <h2 class="font-serif font-bold text-xl mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-espresso text-cream text-xs flex items-center justify-center font-sans">2</span>
+                Guests &amp; Wingman Preference
+              </h2>
+              <div class="flex items-center justify-between bg-cream rounded-2xl p-4 border border-espresso/10 mb-4">
+                <div>
+                  <p class="font-semibold text-sm">Number of Guests</p>
+                  <p class="text-xs text-espresso/60">€12 per person (includes 1 drink credit)</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button onclick="changeGuestCount(-1)" class="w-9 h-9 rounded-xl bg-sand hover:bg-espresso hover:text-cream font-bold transition-colors">−</button>
+                  <span id="guest-count" class="font-bold text-lg w-5 text-center">1</span>
+                  <button onclick="changeGuestCount(1)" class="w-9 h-9 rounded-xl bg-sand hover:bg-espresso hover:text-cream font-bold transition-colors">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso/60 mb-1.5">Cat you're excited to meet (optional)</label>
+                <select id="book-cat-select" onchange="updateBookingSummary()" class="w-full bg-cream border border-espresso/15 rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-terracotta">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <div class="bg-sand rounded-3xl p-6 card-shadow border border-espresso/5">
+              <h2 class="font-serif font-bold text-xl mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-espresso text-cream text-xs flex items-center justify-center font-sans">3</span>
+                Where should your Wingman text you?
+              </h2>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-espresso/60 mb-1">Full Name</label>
+                  <input id="book-name" type="text" placeholder="e.g., Sarah Martínez" class="w-full bg-cream border border-espresso/15 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-terracotta" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-espresso/60 mb-1">WhatsApp Number</label>
+                    <input id="book-whatsapp" type="tel" placeholder="+34 612 345 678" class="w-full bg-cream border border-espresso/15 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-terracotta" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-espresso/60 mb-1">Email</label>
+                    <input id="book-email" type="email" placeholder="sarah@example.com" class="w-full bg-cream border border-espresso/15 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-terracotta" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Order Summary -->
+          <div class="lg:col-span-5">
+            <div class="bg-espresso text-cream rounded-3xl p-6 soft-shadow sticky top-24">
+              <h3 class="font-serif font-bold text-2xl mb-4">Your Coffee Date Pass</h3>
+              <div class="space-y-3 text-sm border-b border-cream/15 pb-4 mb-4">
+                <div class="flex justify-between">
+                  <span class="text-cream/70">Lounge</span>
+                  <span class="font-semibold">Hope • Barcelona</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-cream/70">Date</span>
+                  <span id="summary-date" class="font-semibold">—</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-cream/70">Time Slot</span>
+                  <span id="summary-slot" class="font-semibold">—</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-cream/70">AI Match</span>
+                  <span id="summary-cat" class="font-semibold text-terracotta-light">Bill</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-cream/70">Guests</span>
+                  <span id="summary-guests" class="font-semibold">1 × €12</span>
+                </div>
+              </div>
+              <div class="flex justify-between items-baseline mb-6">
+                <span class="text-cream/80 font-medium">Total Due</span>
+                <span id="summary-total" class="font-serif font-bold text-3xl">€12</span>
+              </div>
+              <button onclick="completeBooking('Stripe')" class="w-full bg-terracotta hover:bg-terracotta-dark text-cream font-bold py-3.5 rounded-2xl transition-all shadow-md mb-2.5 flex items-center justify-center gap-2 active:scale-95">
+                <span>Pay with Card (Stripe)</span>
+              </button>
+              <button onclick="completeBooking('Apple Pay')" class="w-full bg-cream hover:bg-sand text-espresso font-bold py-3 rounded-2xl transition-all flex items-center justify-center gap-2 active:scale-95">
+                <span> Apple Pay</span>
+              </button>
+              <p class="text-[11px] text-center text-cream/60 mt-3">Simulated checkout for prototype demo • Instant QR Code</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Confirmation Screen (Hidden until checkout) -->
+        <div id="booking-confirmation" class="hidden max-w-2xl mx-auto">
+          <div class="bg-sand rounded-[32px] p-6 sm:p-8 soft-shadow border border-espresso/10 text-center">
+            <div class="w-14 h-14 rounded-full bg-sage text-cream flex items-center justify-center mx-auto mb-4 shadow-md">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sage">Booking Confirmed!</span>
+            <h2 class="font-serif text-3xl font-bold mt-1">You’re going on a Coffee Date!</h2>
+            <p id="confirm-subtitle" class="text-sm text-espresso/75 mt-1">Show this QR code at the Hope Lounge coffee bar.</p>
+
+            <!-- Crisp Generated Inline SVG QR Code -->
+            <div class="bg-cream rounded-3xl p-5 inline-flex flex-col items-center my-6 card-shadow border border-espresso/10">
+              <div id="qr-svg-container" class="w-40 h-40"></div>
+              <p id="confirm-code" class="text-xs font-mono font-bold text-espresso/70 mt-2 tracking-widest">HOPE-BCN-2027</p>
+            </div>
+
+            <!-- Realistic WhatsApp Message Preview -->
+            <div class="text-left bg-[#E5DDD5] rounded-3xl p-4 sm:p-5 border border-espresso/10 max-w-md mx-auto">
+              <div class="flex items-center gap-2 mb-3">
+                <div class="w-8 h-8 rounded-full bg-espresso text-cream flex items-center justify-center text-xs font-bold">PW</div>
+                <div>
+                  <p class="text-xs font-bold text-espresso">PawSync AI Wingman</p>
+                  <p class="text-[10px] text-sage font-semibold">WhatsApp • Just now</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl rounded-tl-sm p-3.5 shadow-sm text-xs sm:text-sm text-espresso leading-relaxed">
+                <p id="whatsapp-preview-text"></p>
+                <span class="block text-right text-[10px] text-espresso/40 mt-1.5">11:12 ✓✓</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3 mt-7">
+              <button onclick="resetBooking()" class="bg-espresso text-cream font-semibold text-sm px-6 py-3 rounded-2xl">Book Another Slot</button>
+              <button onclick="navigateTo('home')" class="bg-cream border border-espresso/20 text-espresso font-semibold text-sm px-6 py-3 rounded-2xl">Back to Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 4: HOPE LOUNGE, MENU & STORY                       -->
+    <!-- ======================================================= -->
+    <section id="view-hope" class="view-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-10">
+        <!-- Story Header -->
+        <div class="bg-sand rounded-[32px] p-6 sm:p-10 card-shadow border border-espresso/5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Our Origin Story • رجاء</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Hope Lounge, inspired by Grandma Ragaa.</h1>
+              <p class="text-sm sm:text-base text-espresso/80 leading-relaxed">
+                <strong>Hope</strong> is the English translation of <strong>Ragaa (رجاء)</strong>. At 90 years old, she has never lived a single day without a cat in her home—and every morning, she still walks out to feed the neighborhood strays on her way to church.
+              </p>
+              <p class="text-sm sm:text-base text-espresso/80 leading-relaxed">
+                We created Hope in Barcelona to capture that exact feeling: warm third-wave coffee, soft sunlight, calm cats lounging on cushions, and zero guilt-tripping posters. Just genuine hospitality that helps shelter cats find forever homes 3×–5× faster.
+              </p>
+            </div>
+            <div class="md:col-span-5">
+              <div class="rounded-3xl overflow-hidden aspect-square bg-cream shadow-md">
+                <img
+                  src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80"
+                  alt="Artisanal latte art at Hope Lounge"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/600x600/EFE9E0/2D1E17?text=Hope+Coffee+Bar'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialty Coffee & Hygiene-Controlled Pastry Menu -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sage">C1 License • Local Barcelona Bakery</span>
+              <h2 class="font-serif text-3xl font-bold mt-1">Coffee &amp; Pastry Menu</h2>
+            </div>
+            <p class="text-xs text-espresso/65 font-medium">1 standard specialty drink is included with your €12 pass.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Coffee Column -->
+            <div class="bg-cream rounded-3xl p-6 card-shadow border border-espresso/10 space-y-4">
+              <h3 class="font-serif font-bold text-xl flex items-center gap-2">☕ Third-Wave Coffee Bar</h3>
+              <div class="divide-y divide-espresso/10 text-sm">
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">Flat White</p><p class="text-xs text-espresso/60">Double ristretto, velvety microfoam (oat or whole)</p></div><span class="font-bold text-sage">Included</span></div>
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">Iced Oat Latte</p><p class="text-xs text-espresso/60">Locally roasted Barcelona single-origin beans</p></div><span class="font-bold text-sage">Included</span></div>
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">Ceremonial Matcha Latte</p><p class="text-xs text-espresso/60">Uji matcha whisked to order</p></div><span class="font-bold text-sage">Included</span></div>
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">“Bill’s Golden Honey” Cortado</p><p class="text-xs text-espresso/60">Warm cinnamon, wildflower honey &amp; espresso</p></div><span class="font-bold text-terracotta">+€1.50</span></div>
+              </div>
+            </div>
+
+            <!-- Pastries Column -->
+            <div class="bg-cream rounded-3xl p-6 card-shadow border border-espresso/10 space-y-4">
+              <h3 class="font-serif font-bold text-xl flex items-center gap-2">🥐 Artisanal Bakery (Sealed Glass)</h3>
+              <div class="divide-y divide-espresso/10 text-sm">
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">Pistachio Croissant</p><p class="text-xs text-espresso/60">Delivered daily from our Sant Antoni partner bakery</p></div><span class="font-bold">€4.20</span></div>
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">Cardamom Morning Bun</p><p class="text-xs text-espresso/60">Warm, spiced, hygiene-controlled display</p></div><span class="font-bold">€3.80</span></div>
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">Lemon Olive Oil Cake</p><p class="text-xs text-espresso/60">Mediterranean classic, lightly glazed</p></div><span class="font-bold">€4.50</span></div>
+                <div class="py-2.5 flex justify-between"><div><p class="font-semibold">Basque Burnt Cheesecake</p><p class="text-xs text-espresso/60">Creamy slice, gluten-free</p></div><span class="font-bold">€5.00</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location & Senior Hours -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-sand rounded-3xl p-6 border border-espresso/5">
+            <h3 class="font-serif font-bold text-xl mb-3">📍 Location &amp; Hours</h3>
+            <p class="text-sm text-espresso/80 leading-relaxed mb-3">
+              <strong>Hope Lounge Barcelona</strong><br />
+              Carrer de Pujades, Poblenou / Sant Antoni (Planned Flagship)<br />
+              08005 Barcelona, Spain
+            </p>
+            <ul class="text-xs space-y-1.5 text-espresso/75">
+              <li><strong>Tue – Fri:</strong> 09:30 – 20:00</li>
+              <li><strong>Sat – Sun:</strong> 10:00 – 21:00</li>
+              <li><strong>Monday:</strong> Closed (Deep clean &amp; cat rest day)</li>
+            </ul>
+          </div>
+          <div class="bg-sage-light rounded-3xl p-6 border border-sage/20">
+            <h3 class="font-serif font-bold text-xl text-espresso mb-3">💛 Senior (60+) Quiet Hours</h3>
+            <p class="text-sm text-espresso/80 leading-relaxed mb-3">
+              <strong>Tue – Thu, 10:00 – 12:00:</strong> Extra calm mornings with reserved walk-in seats, large-print Match Cards, and staff-assisted quiz booking.
+            </p>
+            <p class="text-xs font-semibold text-sage">2 seats reserved every single hour for walk-ins—no app required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 5: FOR SHELTERS & KIND HEALTH                      -->
+    <!-- ======================================================= -->
+    <section id="view-shelters" class="view-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-sage">Tech &amp; Ecosystem</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">PawSync AI Platform</h1>
+          <p class="text-sm text-espresso/75 mt-1 max-w-xl mx-auto">Our B2B2C shelter operating model and post-adoption wellness companion.</p>
+        </div>
+
+        <!-- Toggle Switch -->
+        <div class="flex justify-center">
+          <div class="inline-flex bg-sand p-1 rounded-full border border-espresso/10">
+            <button id="toggle-shelters-btn" onclick="switchPlatformTab('shelters')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream transition-all">PawSync for Shelters</button>
+            <button id="toggle-health-btn" onclick="switchPlatformTab('health')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-espresso transition-all">Kind Health Portal</button>
+          </div>
+        </div>
+
+        <!-- TAB A: PawSync for Shelters -->
+        <div id="platform-shelters" class="space-y-6">
+          <div class="bg-sand rounded-[32px] p-6 sm:p-8 card-shadow border border-espresso/5">
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Single-Shelter Foster Showroom</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-3">Conveni de Col·laboració Model</h2>
+            <p class="text-sm text-espresso/80 leading-relaxed mb-6">
+              Instead of managing 5 rescues at once or registering as a non-profit shelter, PawSync AI partners exclusively with <strong>one</strong> established Barcelona <em>protectora</em>. They do the veterinary heavy lifting; we provide the luxury showroom, coffee hospitality, and AI matching.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-cream rounded-2xl p-5 border border-espresso/10">
+                <h4 class="font-serif font-bold text-lg mb-2">Partner Shelter Handles</h4>
+                <ul class="text-xs sm:text-sm space-y-2 text-espresso/75">
+                  <li>✓ Street intake &amp; 14-day quarantine</li>
+                  <li>✓ FIV/FeLV blood tests, vaccines &amp; microchip</li>
+                  <li>✓ Sterilization before entering Hope Lounge</li>
+                  <li>✓ Legal ownership &amp; €100–€150 adoption fee</li>
+                </ul>
+              </div>
+              <div class="bg-cream rounded-2xl p-5 border border-sage/30">
+                <h4 class="font-serif font-bold text-lg text-sage mb-2">Hope by PawSync Handles</h4>
+                <ul class="text-xs sm:text-sm space-y-2 text-espresso/75">
+                  <li>✓ Stress-free lounge for 15 pre-vetted cats</li>
+                  <li>✓ Daily enrichment &amp; 5-tap behavioral profiling</li>
+                  <li>✓ AI Wingman matching &amp; 60-min Coffee Dates</li>
+                  <li>✓ 48-hour fast-track digital adoption packs</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-espresso text-cream rounded-[32px] p-6 sm:p-8 soft-shadow">
+            <span class="text-xs font-bold uppercase tracking-widest text-sage-light">Long-Term Scale Vision • Law 7/2023</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-2">Barcelona’s Automated Shelter Data Registry</h3>
+            <p class="text-sm text-cream/80 leading-relaxed max-w-2xl">
+              Once our flagship 15-cat showroom proves the unit economics, PawSync AI scales into the default B2B data registry replacing manual spreadsheets, fragmented vet logs, and static photo listings across Barcelona shelters—built in full alignment with Spain’s Animal Welfare Law (Law 7/2023).
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB B: Kind Health Portal (Preview for Bill) -->
+        <div id="platform-health" class="hidden space-y-6">
+          <div class="bg-cream rounded-[32px] p-6 sm:p-8 soft-shadow border border-sage/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-espresso/10 pb-5 mb-6">
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=200&q=80" alt="Bill" class="w-16 h-16 rounded-2xl object-cover shadow-sm" onerror="this.src='https://placehold.co/100x100/EFE9E0/2D1E17?text=Bill'" />
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-sage bg-sage-light px-2.5 py-0.5 rounded-full">Kind Health Active</span>
+                  <h2 class="font-serif text-2xl font-bold mt-1">Bill’s Wellness Dashboard</h2>
+                  <p class="text-xs text-espresso/60">Post-Adoption Club • Sample Member View</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-sand px-3 py-1.5 rounded-full text-espresso">Adopted • Day 42</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+              <div class="bg-sage-light/70 rounded-2xl p-4 border border-sage/20">
+                <p class="text-xs font-bold text-sage uppercase">Next Vaccination</p>
+                <p class="font-serif font-bold text-xl mt-1">Oct 14, 2027</p>
+                <p class="text-xs text-espresso/70 mt-0.5">Annual Trivalent Booster</p>
+              </div>
+              <div class="bg-terracotta-light rounded-2xl p-4 border border-terracotta/20">
+                <p class="text-xs font-bold text-terracotta uppercase">Diet Log</p>
+                <p class="font-serif font-bold text-xl mt-1">Gourmet Track</p>
+                <p class="text-xs text-espresso/70 mt-0.5">Wet chicken paté • 2× daily</p>
+              </div>
+              <div class="bg-sand rounded-2xl p-4 border border-espresso/10">
+                <p class="text-xs font-bold text-espresso/70 uppercase">90-Day Check-In</p>
+                <p class="font-serif font-bold text-xl mt-1">Thriving (98%)</p>
+                <p class="text-xs text-espresso/70 mt-0.5">Next AI wellness pulse in 18 days</p>
+              </div>
+            </div>
+
+            <div class="bg-sand/60 rounded-2xl p-4 flex items-center justify-between gap-4">
+              <p class="text-xs sm:text-sm text-espresso/80"><strong>AI Nutrition Note:</strong> Bill gained 120g this month—right on target for a cozy indoor tabby. Keep treats to 10% of daily calories!</p>
+              <button onclick="showToast('Check-in logged for Bill! 🐾')" class="shrink-0 bg-sage text-cream text-xs font-bold px-4 py-2 rounded-xl">Log Check-In</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (PWA FEEL)                   -->
+  <!-- ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-t border-espresso/10 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-mnav="home" onclick="navigateTo('home')" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-espresso/60">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px] font-semibold">Home</span>
+      </button>
+      <button data-mnav="match" onclick="navigateTo('match')" class="mnav-btn relative flex flex-col items-center gap-0.5 py-1 rounded-xl text-espresso/60">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span class="text-[10px] font-semibold">Match</span>
+        <span id="mobile-match-badge" class="hidden absolute top-0.5 right-3 bg-terracotta text-cream text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+      </button>
+      <button data-mnav="book" onclick="navigateTo('book')" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-espresso/60">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-semibold">Book</span>
+      </button>
+      <button data-mnav="hope" onclick="navigateTo('hope')" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-espresso/60">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>
+        <span class="text-[10px] font-semibold">Hope</span>
+      </button>
+      <button data-mnav="shelters" onclick="navigateTo('shelters')" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-espresso/60">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="text-[10px] font-semibold">Health</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- CAT PROFILE MODAL & TIER 2 ADOPTION FLOW                  -->
+  <!-- ========================================================= -->
+  <div id="cat-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-espresso/60 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-cream w-full max-w-xl max-h-[92vh] rounded-t-[32px] sm:rounded-[32px] overflow-hidden flex flex-col soft-shadow">
+      <!-- Modal Scroll Body -->
+      <div id="cat-modal-body" class="overflow-y-auto flex-1">
+        <!-- Populated by JS -->
+      </div>
+      <!-- Sticky Dual Action Footer -->
+      <div id="cat-modal-footer" class="p-4 bg-cream border-t border-espresso/10 flex gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-espresso text-cream text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl transition-all"></div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. 15-CAT ROSTER DATA
+    // ---------------------------------------------------------
+    const CATS = [
+      {
+        id: 'bill',
+        name: 'Bill',
+        age: '3 yrs',
+        breed: 'Orange Tabby',
+        spot: 'Sunny Window',
+        status: 'Available',
+        matchScore: 96,
+        img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Professional napper & elite cuddle buddy.',
+        vibe: 'Professional napper & elite cuddle buddy.',
+        independence: 'Totally fine chilling solo while you work.',
+        fairWarning: 'Bill has expensive taste and eats like a king—make sure your wallet is ready if you fall in love! 🍗💸',
+        tags: { energy: 'Low', lapCat: 'High', foodDrive: 'Gourmet', windowSpot: 'Loves Sun', noise: 'Chill' },
+        category: 'Lap Cat',
+        vibeKey: 'couch',
+        foodKey: 'gourmet'
+      },
+      {
+        id: 'luna',
+        name: 'Luna',
+        age: '2 yrs',
+        breed: 'Tuxedo Shorthair',
+        spot: 'Bookshelf Corner',
+        status: 'Available',
+        matchScore: 92,
+        img: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Polite supervisor who sits beside your laptop.',
+        vibe: 'Gentle introvert who loves quiet mornings.',
+        independence: 'Very independent during work calls.',
+        fairWarning: 'Will silently judge your playlists from the top shelf.',
+        tags: { energy: 'Low', lapCat: 'Medium', foodDrive: 'Standard', windowSpot: 'Medium', noise: 'Quiet' },
+        category: 'Lap Cat',
+        vibeKey: 'wfh',
+        foodKey: 'standard'
+      },
+      {
+        id: 'milo',
+        name: 'Milo',
+        age: '1 yr',
+        breed: 'European Shorthair',
+        spot: 'Coffee Bar Cushion',
+        status: 'Available',
+        matchScore: 89,
+        img: 'https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Social butterfly who greets every new guest.',
+        vibe: 'Playful host who thinks everyone came for him.',
+        independence: 'Loves company & weekend brunch crowds.',
+        fairWarning: 'May try to steal a crumb of your pistachio croissant.',
+        tags: { energy: 'High', lapCat: 'Medium', foodDrive: 'High', windowSpot: 'Loves Sun', noise: 'Social' },
+        category: 'Social',
+        vibeKey: 'hosting',
+        foodKey: 'standard'
+      },
+      {
+        id: 'coco',
+        name: 'Coco',
+        age: '4 yrs',
+        breed: 'Tortoiseshell',
+        spot: 'Velvet Armchair',
+        status: 'Available',
+        matchScore: 88,
+        img: 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Warm therapist cat with a loud motor purr.',
+        vibe: 'Deeply affectionate, slow-blink queen.',
+        independence: 'Happy napping solo for 6–7 hours.',
+        fairWarning: 'Once she claims your lap, you are legally not allowed to stand up.',
+        tags: { energy: 'Low', lapCat: 'High', foodDrive: 'Standard', windowSpot: 'High', noise: 'Chill' },
+        category: 'Lap Cat',
+        vibeKey: 'couch',
+        foodKey: 'standard'
+      },
+      {
+        id: 'oliver',
+        name: 'Oliver',
+        age: '2.5 yrs',
+        breed: 'Grey Tabby',
+        spot: 'Plant Bench',
+        status: 'Reserved',
+        matchScore: 85,
+        img: 'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Curious gentle giant & chin-scratch connoisseur.',
+        vibe: 'Sweet, steady, and effortlessly friendly.',
+        independence: 'Great for solo residents or couples.',
+        fairWarning: 'Currently reserved pending 48-hr shelter review.',
+        tags: { energy: 'Medium', lapCat: 'High', foodDrive: 'Gourmet', windowSpot: 'Medium', noise: 'Chill' },
+        category: 'Lap Cat',
+        vibeKey: 'wfh',
+        foodKey: 'gourmet'
+      },
+      {
+        id: 'cleo',
+        name: 'Cleo',
+        age: '3 yrs',
+        breed: 'Siamese Mix',
+        spot: 'Sunlit Rug',
+        status: 'Available',
+        matchScore: 90,
+        img: 'https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Chatty morning companion for coffee lovers.',
+        vibe: 'Expressive, clever, and loves conversation.',
+        independence: 'Prefers having a human around evenings.',
+        fairWarning: 'Has strong opinions about dinner starting 3 minutes late.',
+        tags: { energy: 'Medium', lapCat: 'High', foodDrive: 'Gourmet', windowSpot: 'Loves Sun', noise: 'Social' },
+        category: 'Social',
+        vibeKey: 'hosting',
+        foodKey: 'gourmet'
+      },
+      {
+        id: 'simba',
+        name: 'Simba',
+        age: '5 yrs',
+        breed: 'Ginger Fluffy',
+        spot: 'Quiet Nook',
+        status: 'Available',
+        matchScore: 87,
+        img: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Old-soul gentleman who loves soft jazz.',
+        vibe: 'Calm, dignified, zero drama.',
+        independence: 'Ideal for calm homes & seniors (60+).',
+        fairWarning: 'Requires weekly brushing so his royal mane stays fluffy.',
+        tags: { energy: 'Low', lapCat: 'High', foodDrive: 'Standard', windowSpot: 'Loves Sun', noise: 'Quiet' },
+        category: 'Lap Cat',
+        vibeKey: 'couch',
+        foodKey: 'standard'
+      },
+      {
+        id: 'nala',
+        name: 'Nala',
+        age: '1.5 yrs',
+        breed: 'Calico',
+        spot: 'High Perch',
+        status: 'Available',
+        matchScore: 84,
+        img: 'https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Feather-wand athlete & evening snuggler.',
+        vibe: 'Bright, curious, playful energy.',
+        independence: 'Best with interactive toys while you work.',
+        fairWarning: 'Will turn any stray receipt into an Olympic sport.',
+        tags: { energy: 'High', lapCat: 'Medium', foodDrive: 'Standard', windowSpot: 'High', noise: 'Social' },
+        category: 'Social',
+        vibeKey: 'hosting',
+        foodKey: 'standard'
+      },
+      {
+        id: 'mochi',
+        name: 'Mochi',
+        age: '2 yrs',
+        breed: 'White Shorthair',
+        spot: 'Linen Sofa',
+        status: 'Available',
+        matchScore: 91,
+        img: 'https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=800&q=80',
+        shortVibe: 'Soft cloud who sleeps through Zoom meetings.',
+        vibe: 'Ultra-gentle, therapeutic energy.',
+        independence: 'Thrives in calm remote-work apartments.',
+        fairWarning: 'Blends right into cream-colored blankets.',
+        tags: { energy: 'Low', lapCat: 'High', foodDrive: 'Standard', windowSpot: 'Medium', noise: 'Quiet' },
+        category: 'Lap Cat',
+        vibeKey: 'wfh',
+        foodKey: 'standard'
+      }
+    ];
+
+    // Remaining 6 rotating cats represented in roster count (making 15 total)
+    const EXTRA_CATS = [
+      { id: 'pepper', name: 'Pepper', age: '3 yrs', breed: 'Black Shorthair', spot: 'Window Box', status: 'Available', matchScore: 86, img: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=80', shortVibe: 'Sleek house panther & loyal shadow.', vibe: 'Calm, loyal, and deeply bonded.', independence: 'Very chill solo.', fairWarning: 'Needs extra treats during rainy Barcelona afternoons.', tags: { energy: 'Low', lapCat: 'Medium', foodDrive: 'Standard', windowSpot: 'Loves Sun', noise: 'Chill' }, category: 'Lap Cat', vibeKey: 'wfh', foodKey: 'standard' },
+      { id: 'jasper', name: 'Jasper', age: '4 yrs', breed: 'Brown Tabby', spot: 'Reading Chair', status: 'Available', matchScore: 83, img: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80', shortVibe: 'Easygoing roommate with zero complaints.', vibe: 'Warm, relaxed, steady.', independence: 'Loves a peaceful routine.', fairWarning: 'Falls asleep mid-purr.', tags: { energy: 'Low', lapCat: 'High', foodDrive: 'Standard', windowSpot: 'Medium', noise: 'Quiet' }, category: 'Lap Cat', vibeKey: 'couch', foodKey: 'standard' },
+      { id: 'willow', name: 'Willow', age: '2 yrs', breed: 'Silver Tabby', spot: 'Corner Bench', status: 'Available', matchScore: 82, img: 'https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=800&q=80', shortVibe: 'Quiet dreamer who loves window birdwatching.', vibe: 'Soft-spoken & affectionate once comfy.', independence: 'Perfect for first-time adopters.', fairWarning: 'Prefers slow blinks over fast pets.', tags: { energy: 'Low', lapCat: 'Medium', foodDrive: 'Standard', windowSpot: 'Loves Sun', noise: 'Quiet' }, category: 'Lap Cat', vibeKey: 'wfh', foodKey: 'standard' },
+      { id: 'ginger', name: 'Ginger', age: '1 yr', breed: 'Red Tabby', spot: 'Lounge Pouf', status: 'Available', matchScore: 81, img: 'https://images.unsplash.com/photo-1529778873920-4da4926a72c2?auto=format&fit=crop&w=800&q=80', shortVibe: 'Joyful goofball with big kitten energy.', vibe: 'Upbeat & friendly.', independence: 'Loves playful households.', fairWarning: 'Will parkour off the sofa at 9 PM.', tags: { energy: 'High', lapCat: 'Medium', foodDrive: 'High', windowSpot: 'High', noise: 'Social' }, category: 'Social', vibeKey: 'hosting', foodKey: 'standard' },
+      { id: 'leo', name: 'Leo', age: '6 yrs', breed: 'Maine Coon Mix', spot: 'Fireplace Rug', status: 'Available', matchScore: 90, img: 'https://images.unsplash.com/photo-1501820488136-79f1649e6084?auto=format&fit=crop&w=800&q=80', shortVibe: 'Senior sweetheart built for slow Sundays.', vibe: 'Majestic, calm, and loving.', independence: 'Thrives with calm owners & seniors.', fairWarning: 'Appreciates gourmet salmon bites.', tags: { energy: 'Low', lapCat: 'High', foodDrive: 'Gourmet', windowSpot: 'Medium', noise: 'Quiet' }, category: 'Lap Cat', vibeKey: 'couch', foodKey: 'gourmet' },
+      { id: 'olive', name: 'Olive', age: '2 yrs', breed: 'Green-Eyed Tabby', spot: 'Terrace Sill', status: 'Available', matchScore: 85, img: 'https://images.unsplash.com/photo-1472491235688-bdc81a63246e?auto=format&fit=crop&w=800&q=80', shortVibe: 'Smart, observant, and endlessly sweet.', vibe: 'Balanced & curious.', independence: 'Adapts fast to apartments.', fairWarning: 'Loves sitting on open notebooks.', tags: { energy: 'Medium', lapCat: 'Medium', foodDrive: 'Standard', windowSpot: 'Loves Sun', noise: 'Chill' }, category: 'Social', vibeKey: 'wfh', foodKey: 'standard' }
+    ];
+
+    const ALL_CATS = [...CATS, ...EXTRA_CATS];
+
+    // ---------------------------------------------------------
+    // 2. QUIZ QUESTIONS
+    // ---------------------------------------------------------
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'sunday',
+        title: 'What’s your ideal Sunday?',
+        subtitle: 'Be honest—your cat will definitely judge.',
+        options: [
+          { value: 'couch', label: 'Netflix & couch potato', emoji: '🛋️', desc: 'Slow mornings, cozy blankets, zero plans' },
+          { value: 'hosting', label: 'Hosting friends & brunch', emoji: '🥂', desc: 'Lively home, music playing, good energy' },
+          { value: 'wfh', label: 'Working from home / reading', emoji: '💻', desc: 'Quiet focus, warm coffee, peaceful desk' }
+        ]
+      },
+      {
+        id: 'household',
+        title: 'Who do you live with?',
+        subtitle: 'So we pick a cat comfortable with your crew.',
+        options: [
+          { value: 'solo', label: 'Solo living', emoji: '🌿', desc: 'Just me & my space' },
+          { value: 'partner', label: 'With a partner', emoji: '💛', desc: 'Two sets of hands for chin scratches' },
+          { value: 'kids', label: 'Kids in the house', emoji: '👨‍👩‍👧', desc: 'We need a patient, social cat' },
+          { value: 'pets', label: 'Other pets', emoji: '🐾', desc: 'Already have a furry roommate' }
+        ]
+      },
+      {
+        id: 'budget',
+        title: 'Food & care style?',
+        subtitle: 'Some cats are humble; some eat like royalty.',
+        options: [
+          { value: 'standard', label: 'Keeping it standard', emoji: '🥣', desc: 'Quality kibble & classic treats' },
+          { value: 'gourmet', label: 'Ready for a gourmet foodie', emoji: '🍗', desc: 'Wet paté, special diet & spoiling allowed' }
+        ]
+      },
+      {
+        id: 'purpose',
+        title: 'What brings you to Hope?',
+        subtitle: 'Both answers are 100% welcome—zero guilt.',
+        options: [
+          { value: 'coffee', label: 'Just great coffee & therapy', emoji: '☕', desc: 'Need a calm hour with purring cats' },
+          { value: 'adopt', label: 'Secretly looking to adopt', emoji: '🏡', desc: 'Open to meeting my forever best friend' }
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. APP STATE
+    // ---------------------------------------------------------
+    let state = {
+      view: 'home',
+      rosterFilter: 'all',
+      quizStep: 0,
+      quizAnswers: {},
+      swipeIndex: 0,
+      savedMatches: [],
+      selectedSlot: '11:00',
+      guestCount: 1,
+      selectedCatId: 'bill'
+    };
+
+    const TIME_SLOTS = [
+      { time: '10:00', spots: 4, quiet: true },
+      { time: '11:00', spots: 3, quiet: true },
+      { time: '12:30', spots: 6, quiet: false },
+      { time: '14:00', spots: 5, quiet: false },
+      { time: '16:00', spots: 2, quiet: false },
+      { time: '17:30', spots: 4, quiet: false }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. INITIALIZATION
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default booking date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById('book-date');
+      if (dateInput) dateInput.value = tomorrow.toISOString().split('T')[0];
+
+      renderRoster();
+      renderQuizQuestion();
+      renderSwipeStack();
+      renderTimeSlots();
+      populateCatSelect();
+      updateBookingSummary();
+      updateNavStyles();
+    });
+
+    // ---------------------------------------------------------
+    // 5. NAVIGATION
+    // ---------------------------------------------------------
+    function navigateTo(view) {
+      state.view = view;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.add('active');
+      updateNavStyles();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavStyles() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === state.view;
+        btn.className = `nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 ${
+          isActive ? 'bg-espresso text-cream shadow-sm' : 'text-espresso/75 hover:text-espresso'
+        }`;
+      });
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const isActive = btn.dataset.mnav === state.view;
+        btn.className = `mnav-btn relative flex flex-col items-center gap-0.5 py-1 rounded-xl transition-colors ${
+          isActive ? 'text-terracotta' : 'text-espresso/55'
+        }`;
+      });
+    }
+
+    function scrollToRoster() {
+      const el = document.getElementById('roster-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    // ---------------------------------------------------------
+    // 6. HOME ROSTER
+    // ---------------------------------------------------------
+    function filterRoster(filter) {
+      state.rosterFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        const active = chip.dataset.filter === filter;
+        chip.className = `filter-chip text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
+          active ? 'bg-espresso text-cream shadow-sm' : 'bg-sand text-espresso hover:bg-espresso/10'
+        }`;
+      });
+      renderRoster();
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('home-cat-grid');
+      if (!grid) return;
+
+      const filtered = ALL_CATS.filter(cat => {
+        if (state.rosterFilter === 'all') return true;
+        if (state.rosterFilter === 'Available') return cat.status === 'Available';
+        if (state.rosterFilter === 'Reserved') return cat.status === 'Reserved';
+        if (state.rosterFilter === 'Lap Cat') return cat.tags.lapCat === 'High';
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(cat => {
+        const isReserved = cat.status === 'Reserved';
+        return `
+          <article onclick="openCatModal('${cat.id}')" class="group cursor-pointer bg-sand rounded-3xl overflow-hidden card-shadow border border-espresso/5 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-cream">
+              <img
+                src="${cat.img}"
+                alt="${cat.name} — ${cat.breed}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/600x450/EFE9E0/2D1E17?text=${encodeURIComponent(cat.name)}'"
+              />
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isReserved ? 'bg-terracotta text-cream' : 'bg-cream/95 text-sage'} shadow-sm">
+                  ${isReserved ? 'Reserved' : 'Available'}
+                </span>
+              </div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-espresso/85 text-cream backdrop-blur-sm">
+                ${cat.matchScore}% Match
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-serif font-bold text-2xl text-espresso">${cat.name}</h3>
+                  <span class="text-xs font-medium text-espresso/60">${cat.age}</span>
+                </div>
+                <p class="text-xs font-semibold text-sage mt-0.5">${cat.breed} • ${cat.spot}</p>
+                <p class="text-sm text-espresso/75 mt-2 leading-relaxed">${cat.shortVibe}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-espresso/10">
+                <span class="text-[11px] font-semibold bg-cream px-2.5 py-1 rounded-full text-espresso/80">Energy: ${cat.tags.energy}</span>
+                <span class="text-[11px] font-semibold bg-cream px-2.5 py-1 rounded-full text-espresso/80">Lap: ${cat.tags.lapCat}</span>
+                <span class="text-[11px] font-semibold bg-cream px-2.5 py-1 rounded-full text-espresso/80">${cat.tags.foodDrive}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 7. AI WINGMAN QUIZ
+    // ---------------------------------------------------------
+    function switchMatchMode(mode) {
+      const quizBtn = document.getElementById('match-tab-quiz');
+      const swipeBtn = document.getElementById('match-tab-swipe');
+      const quizBox = document.getElementById('quiz-container');
+      const resultBox = document.getElementById('quiz-result-container');
+      const swipeBox = document.getElementById('swipe-container');
+
+      if (mode === 'quiz') {
+        quizBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream transition-all';
+        swipeBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-espresso transition-all';
+        swipeBox.classList.add('hidden');
+        if (Object.keys(state.quizAnswers).length === 4) {
+          quizBox.classList.add('hidden');
+          resultBox.classList.remove('hidden');
+        } else {
+          quizBox.classList.remove('hidden');
+          resultBox.classList.add('hidden');
+        }
+      } else {
+        swipeBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream transition-all';
+        quizBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-espresso transition-all';
+        quizBox.classList.add('hidden');
+        resultBox.classList.add('hidden');
+        swipeBox.classList.remove('hidden');
+      }
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[state.quizStep];
+      const pct = ((state.quizStep + 1) / QUIZ_QUESTIONS.length) * 100;
+      document.getElementById('quiz-step-label').textContent = `Question ${state.quizStep + 1} of 4`;
+      document.getElementById('quiz-percent-label').textContent = `${pct}%`;
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+      document.getElementById('quiz-back-btn').disabled = state.quizStep === 0;
+
+      const box = document.getElementById('quiz-question-box');
+      box.innerHTML = `
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">${q.title}</h2>
+        <p class="text-sm text-espresso/65 mt-1 mb-5">${q.subtitle}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${q.options.map(opt => {
+            const selected = state.quizAnswers[q.id] === opt.value;
+            return `
+              <button onclick="selectQuizOption('${q.id}', '${opt.value}')" class="text-left p-4 rounded-2xl border-2 transition-all active:scale-[0.98] ${
+                selected ? 'bg-terracotta-light border-terracotta' : 'bg-cream border-espresso/10 hover:border-espresso/30'
+              }">
+                <div class="text-2xl mb-1.5">${opt.emoji}</div>
+                <div class="font-bold text-sm text-espresso">${opt.label}</div>
+                <div class="text-xs text-espresso/65 mt-0.5">${opt.desc}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function selectQuizOption(questionId, value) {
+      state.quizAnswers[questionId] = value;
+      if (state.quizStep < QUIZ_QUESTIONS.length - 1) {
+        state.quizStep++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function prevQuizStep() {
+      if (state.quizStep > 0) {
+        state.quizStep--;
+        renderQuizQuestion();
+      }
+    }
+
+    function restartQuiz() {
+      state.quizStep = 0;
+      state.quizAnswers = {};
+      document.getElementById('quiz-result-container').classList.add('hidden');
+      document.getElementById('quiz-container').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function showQuizResult() {
+      // Smart playful matching — highlights Bill when couch/gourmet or default best match
+      const ans = state.quizAnswers;
+      let match = ALL_CATS[0]; // Bill
+      if (ans.sunday === 'hosting') match = ALL_CATS.find(c => c.id === 'milo') || match;
+      else if (ans.sunday === 'wfh' && ans.budget === 'standard') match = ALL_CATS.find(c => c.id === 'luna') || match;
+
+      document.getElementById('quiz-container').classList.add('hidden');
+      const res = document.getElementById('quiz-result-container');
+      res.classList.remove('hidden');
+      res.innerHTML = `
+        <div class="bg-cream rounded-[32px] overflow-hidden soft-shadow border border-sage/30">
+          <div class="grid grid-cols-1 sm:grid-cols-12">
+            <div class="sm:col-span-5 relative aspect-[4/3] sm:aspect-auto">
+              <img src="${match.img}" alt="${match.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/500x500/EFE9E0/2D1E17?text=${match.name}'" />
+              <span class="absolute top-3 left-3 bg-sage text-cream text-xs font-bold px-3 py-1 rounded-full shadow">
+                ${match.matchScore}% AI Match
+              </span>
+            </div>
+            <div class="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Your AI Wingman Says:</span>
+                <h2 class="font-serif text-3xl font-bold mt-1">Meet ${match.name}!</h2>
+                <p class="text-xs font-semibold text-sage mt-0.5">${match.breed} • Usually near the ${match.spot}</p>
+                <div class="bg-sand rounded-2xl p-4 mt-4 text-xs sm:text-sm space-y-1.5 text-espresso/85">
+                  <p><strong>Vibe:</strong> ${match.vibe}</p>
+                  <p><strong>Independence:</strong> ${match.independence}</p>
+                  <p><strong>Fair Warning:</strong> ${match.fairWarning}</p>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5 mt-5">
+                <button onclick="bookForCat('${match.id}')" class="flex-1 bg-terracotta hover:bg-terracotta-dark text-cream font-bold text-sm py-3 rounded-2xl transition-all">
+                  Book €12 Date with ${match.name}
+                </button>
+                <button onclick="openCatModal('${match.id}')" class="bg-sand hover:bg-espresso hover:text-cream text-espresso font-semibold text-sm px-4 py-3 rounded-2xl transition-all">
+                  Full Profile
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-4">
+          <button onclick="restartQuiz()" class="text-xs font-semibold text-espresso/60 hover:text-espresso underline">Retake Quiz</button>
+          <button onclick="switchMatchMode('swipe')" class="text-xs font-bold text-sage hover:underline">Swipe All 15 Cats →</button>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 8. SWIPE DECK
+    // ---------------------------------------------------------
+    function renderSwipeStack() {
+      const stack = document.getElementById('swipe-card-stack');
+      if (!stack) return;
+      const remaining = ALL_CATS.length - state.swipeIndex;
+      document.getElementById('swipe-count-label').textContent = remaining > 0 ? remaining : 0;
+
+      if (state.swipeIndex >= ALL_CATS.length) {
+        stack.innerHTML = `
+          <div class="h-full bg-sand rounded-[32px] p-8 flex flex-col items-center justify-center text-center border border-espresso/10">
+            <div class="text-4xl mb-3">🐾</div>
+            <h3 class="font-serif font-bold text-2xl">You’ve met all 15 cats!</h3>
+            <p class="text-sm text-espresso/70 mt-1 mb-5">Ready to book your Coffee Date with your favorites?</p>
+            <button onclick="state.swipeIndex=0; renderSwipeStack();" class="bg-espresso text-cream font-semibold text-sm px-6 py-3 rounded-2xl">Shuffle Deck Again</button>
+          </div>
+        `;
+        return;
+      }
+
+      const cardsToShow = ALL_CATS.slice(state.swipeIndex, state.swipeIndex + 2).reverse();
+      stack.innerHTML = cardsToShow.map((cat, idx) => {
+        const isTop = idx === cardsToShow.length - 1;
+        return `
+          <div id="${isTop ? 'active-swipe-card' : ''}" class="swipe-card absolute inset-0 bg-cream rounded-[32px] overflow-hidden soft-shadow border border-espresso/10 flex flex-col ${isTop ? 'z-20' : 'z-10 scale-95 opacity-80 translate-y-2'}">
+            <div class="relative h-[66%] bg-sand">
+              <img src="${cat.img}" alt="${cat.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/EFE9E0/2D1E17?text=${cat.name}'" />
+              <span class="absolute top-4 left-4 bg-sage text-cream text-xs font-bold px-3 py-1 rounded-full shadow">
+                ${cat.matchScore}% Match
+              </span>
+              <span class="absolute top-4 right-4 bg-cream/90 text-espresso text-[11px] font-bold px-2.5 py-1 rounded-full">
+                ${cat.spot}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between">
+                  <h3 class="font-serif font-bold text-2xl">${cat.name}</h3>
+                  <span class="text-xs font-semibold text-espresso/60">${cat.age}</span>
+                </div>
+                <p class="text-xs font-semibold text-sage">${cat.breed}</p>
+                <p class="text-sm text-espresso/80 mt-2 line-clamp-2">${cat.shortVibe}</p>
+              </div>
+              <div class="flex gap-1.5 mt-2">
+                <span class="text-[10px] font-bold bg-sand px-2.5 py-1 rounded-full">Energy: ${cat.tags.energy}</span>
+                <span class="text-[10px] font-bold bg-sand px-2.5 py-1 rounded-full">${cat.tags.foodDrive}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleSwipe(dir) {
+      const card = document.getElementById('active-swipe-card');
+      const currentCat = ALL_CATS[state.swipeIndex];
+      if (!card || !currentCat) return;
+
+      if (dir === 'right') {
+        card.classList.add('swipe-right');
+        if (!state.savedMatches.find(c => c.id === currentCat.id)) {
+          state.savedMatches.push(currentCat);
+          updateShortlistUI();
+        }
+        showToast(`Matched with ${currentCat.name}! Saved to shortlist 💛`);
+      } else {
+        card.classList.add('swipe-left');
+      }
+
+      setTimeout(() => {
+        state.swipeIndex++;
+        renderSwipeStack();
+      }, 280);
+    }
+
+    function openCurrentSwipeProfile() {
+      const currentCat = ALL_CATS[state.swipeIndex];
+      if (currentCat) openCatModal(currentCat.id);
+    }
+
+    function updateShortlistUI() {
+      const count = state.savedMatches.length;
+      document.getElementById('shortlist-count').textContent = `${count} saved`;
+
+      const dBadge = document.getElementById('desktop-match-badge');
+      const mBadge = document.getElementById('mobile-match-badge');
+      if (count > 0) {
+        dBadge.textContent = count;
+        dBadge.classList.remove('hidden');
+        mBadge.textContent = count;
+        mBadge.classList.remove('hidden');
+      }
+
+      const container = document.getElementById('shortlist-avatars');
+      if (count === 0) {
+        container.textContent = "Swipe right on cats you'd love to meet over coffee!";
+        return;
+      }
+      container.innerHTML = state.savedMatches.map(cat => `
+        <button onclick="openCatModal('${cat.id}')" class="shrink-0 flex items-center gap-2 bg-cream px-2.5 py-1.5 rounded-full border border-espresso/10 hover:border-terracotta transition-colors">
+          <img src="${cat.img}" class="w-6 h-6 rounded-full object-cover" onerror="this.src='https://placehold.co/48x48/EFE9E0/2D1E17?text=${cat.name[0]}'" />
+          <span class="font-semibold text-espresso text-xs">${cat.name}</span>
+        </button>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 9. CAT PROFILE MODAL & TIER 2 ADOPTION FLOW
+    // ---------------------------------------------------------
+    function openCatModal(catId) {
+      const cat = ALL_CATS.find(c => c.id === catId);
+      if (!cat) return;
+      const isReserved = cat.status === 'Reserved';
+
+      const body = document.getElementById('cat-modal-body');
+      body.innerHTML = `
+        <div class="relative h-64 sm:h-72 bg-sand">
+          <img src="${cat.img}" alt="${cat.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x500/EFE9E0/2D1E17?text=${cat.name}'" />
+          <button onclick="closeCatModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream/95 text-espresso flex items-center justify-center shadow-md font-bold">✕</button>
+          <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-bold shadow ${isReserved ? 'bg-terracotta text-cream' : 'bg-sage text-cream'}">
+            ${isReserved ? 'Reserved — Pending Review' : 'Available for Coffee Dates'}
+          </span>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-3xl font-bold text-espresso">${cat.name}</h2>
+              <p class="text-sm font-medium text-sage">${cat.breed} • ${cat.age} • ${cat.spot}</p>
+            </div>
+            <span class="bg-sage-light text-sage text-xs font-bold px-3 py-1.5 rounded-full">${cat.matchScore}% Match</span>
+          </div>
+
+          <!-- Playful AI Cat Wingman Note Box -->
+          <div class="bg-sand rounded-3xl p-5 border border-espresso/10 space-y-2">
+            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta">
+              <span>🤖 AI Cat Wingman Note</span>
+            </div>
+            <p class="text-sm text-espresso/85"><strong>Vibe:</strong> ${cat.vibe}</p>
+            <p class="text-sm text-espresso/85"><strong>Independence:</strong> ${cat.independence}</p>
+            <p class="text-sm text-espresso/85"><strong>Fair Warning:</strong> ${cat.fairWarning}</p>
+          </div>
+
+          <!-- 5 Staff-Observed Behavioral Tags -->
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-espresso/60 mb-2.5">5 Staff-Observed Behavioral Tags</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div class="bg-cream border border-espresso/10 rounded-2xl p-2.5"><span class="block text-[10px] text-espresso/55 uppercase font-bold">Energy</span><span class="text-xs font-bold">${cat.tags.energy}</span></div>
+              <div class="bg-cream border border-espresso/10 rounded-2xl p-2.5"><span class="block text-[10px] text-espresso/55 uppercase font-bold">Lap Cat</span><span class="text-xs font-bold">${cat.tags.lapCat}</span></div>
+              <div class="bg-cream border border-espresso/10 rounded-2xl p-2.5"><span class="block text-[10px] text-espresso/55 uppercase font-bold">Food Drive</span><span class="text-xs font-bold">${cat.tags.foodDrive}</span></div>
+              <div class="bg-cream border border-espresso/10 rounded-2xl p-2.5"><span class="block text-[10px] text-espresso/55 uppercase font-bold">Window Spot</span><span class="text-xs font-bold">${cat.tags.windowSpot}</span></div>
+              <div class="bg-cream border border-espresso/10 rounded-2xl p-2.5"><span class="block text-[10px] text-espresso/55 uppercase font-bold">Noise</span><span class="text-xs font-bold">${cat.tags.noise}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const footer = document.getElementById('cat-modal-footer');
+      footer.innerHTML = `
+        <button onclick="bookForCat('${cat.id}')" class="flex-1 bg-terracotta hover:bg-terracotta-dark text-cream font-bold text-xs sm:text-sm py-3.5 rounded-2xl transition-all">
+          Book €12 Coffee Date
+        </button>
+        <button onclick="openAdoptionForm('${cat.id}')" ${isReserved ? 'disabled' : ''} class="flex-1 bg-espresso hover:opacity-90 disabled:opacity-40 text-cream font-bold text-xs sm:text-sm py-3.5 rounded-2xl transition-all">
+          ${isReserved ? 'Reserved' : `Ready to Adopt ${cat.name}?`}
+        </button>
+      `;
+
+      document.getElementById('cat-modal').classList.remove('hidden');
+    }
+
+    function closeCatModal() {
+      document.getElementById('cat-modal').classList.add('hidden');
+    }
+
+    function bookForCat(catId) {
+      closeCatModal();
+      state.selectedCatId = catId;
+      const sel = document.getElementById('book-cat-select');
+      if (sel) sel.value = catId;
+      updateBookingSummary();
+      navigateTo('book');
+    }
+
+    function openAdoptionForm(catId) {
+      const cat = ALL_CATS.find(c => c.id === catId);
+      if (!cat) return;
+
+      const body = document.getElementById('cat-modal-body');
+      body.innerHTML = `
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sage">Tier 2 Screening • 48-Hr Fast Track</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">Adopt ${cat.name}</h2>
+            </div>
+            <button onclick="closeCatModal()" class="w-9 h-9 rounded-full bg-sand text-espresso font-bold">✕</button>
+          </div>
+          <p class="text-xs sm:text-sm text-espresso/75">
+            This generates your clean <strong>1-Page AI Adopter Verification Pack</strong> sent directly to our single Barcelona partner shelter.
+          </p>
+          <form id="adopt-form" onsubmit="submitAdoptionForm(event, '${cat.id}')" class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-espresso/70 mb-1">Your Full Name</label>
+                <input required id="adopt-name" type="text" placeholder="Full name" class="w-full bg-sand rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-terracotta" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso/70 mb-1">Apartment Size (m²)</label>
+                <input required id="adopt-size" type="text" placeholder="e.g., 65 m²" class="w-full bg-sand rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-terracotta" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-espresso/70 mb-1">Balcony / Window Netting?</label>
+                <select id="adopt-netting" class="w-full bg-sand rounded-xl px-3.5 py-2.5 focus:outline-none">
+                  <option>Yes, already installed</option>
+                  <option>Willing to install before pickup</option>
+                  <option>No balcony / tilt-safe windows</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso/70 mb-1">Hours Away From Home / Day</label>
+                <select id="adopt-hours" class="w-full bg-sand rounded-xl px-3.5 py-2.5 focus:outline-none">
+                  <option>0–4 hrs (WFH / Flexible)</option>
+                  <option>5–7 hrs</option>
+                  <option>8+ hrs</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-espresso/70 mb-1">Monthly Vet &amp; Food Budget</label>
+                <select id="adopt-budget" class="w-full bg-sand rounded-xl px-3.5 py-2.5 focus:outline-none">
+                  <option>€60–€90 / month</option>
+                  <option>€90–€140 / month (Gourmet ready)</option>
+                  <option>€140+ / month</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso/70 mb-1">Prior Pet Experience</label>
+                <select id="adopt-exp" class="w-full bg-sand rounded-xl px-3.5 py-2.5 focus:outline-none">
+                  <option>Experienced cat parent</option>
+                  <option>First-time adopter (excited to learn!)</option>
+                  <option>Grew up with pets</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso/70 mb-1">Travel Plans (Who watches ${cat.name}?)</label>
+              <input required id="adopt-travel" type="text" placeholder="e.g., Partner / trusted friend / cat sitter" class="w-full bg-sand rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-terracotta" />
+            </div>
+            <button type="submit" class="w-full bg-espresso hover:opacity-90 text-cream font-bold py-3.5 rounded-2xl mt-2 shadow-md">
+              Submit &amp; Reserve ${cat.name}
+            </button>
+          </form>
+        </div>
+      `;
+      document.getElementById('cat-modal-footer').innerHTML = '';
+    }
+
+    function submitAdoptionForm(e, catId) {
+      e.preventDefault();
+      const cat = ALL_CATS.find(c => c.id === catId);
+      if (!cat) return;
+
+      // Flip live status to Reserved across the entire app
+      cat.status = 'Reserved';
+      renderRoster();
+
+      const adopterName = document.getElementById('adopt-name').value || 'Verified Guest';
+      const size = document.getElementById('adopt-size').value;
+      const netting = document.getElementById('adopt-netting').value;
+      const hours = document.getElementById('adopt-hours').value;
+      const budget = document.getElementById('adopt-budget').value;
+      const exp = document.getElementById('adopt-exp').value;
+      const travel = document.getElementById('adopt-travel').value;
+
+      const body = document.getElementById('cat-modal-body');
+      body.innerHTML = `
+        <div class="p-6 space-y-4">
+          <div class="text-center">
+            <div class="w-12 h-12 rounded-full bg-sage text-cream flex items-center justify-center mx-auto mb-3 text-xl">✓</div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sage">Status Flipped: Reserved</span>
+            <h2 class="font-serif text-2xl font-bold mt-1">${cat.name} is held for you!</h2>
+            <p class="text-xs text-espresso/75 mt-1">Our partner shelter has received your pack for 48-hour fast-track approval.</p>
+          </div>
+
+          <!-- 1-Page AI Adopter Verification Pack -->
+          <div class="bg-sand rounded-3xl p-5 border border-espresso/15 text-xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-espresso/10 pb-2">
+              <span class="font-serif font-bold text-sm text-espresso">1-Page AI Adopter Verification Pack</span>
+              <span class="bg-sage-light text-sage font-bold px-2 py-0.5 rounded-full">PawSync AI</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-espresso/85">
+              <div><strong>Applicant:</strong> ${adopterName}</div>
+              <div><strong>Cat:</strong> ${cat.name} (${cat.matchScore}% Match)</div>
+              <div><strong>Home:</strong> ${size}</div>
+              <div><strong>Safety:</strong> ${netting}</div>
+              <div><strong>Away Hours:</strong> ${hours}</div>
+              <div><strong>Budget:</strong> ${budget}</div>
+              <div><strong>Experience:</strong> ${exp}</div>
+              <div><strong>Travel Plan:</strong> ${travel}</div>
+            </div>
+            <div class="bg-cream rounded-xl p-2.5 border border-espresso/5 mt-2">
+              <strong>Lounge Staff Note:</strong> Verified Coffee Date attendance logged. Ready for shelter e-signature &amp; €120 standard adoption fee transfer.
+            </div>
+          </div>
+
+          <button onclick="closeCatModal()" class="w-full bg-terracotta text-cream font-bold py-3.5 rounded-2xl">
+            Done — Back to Hope Lounge
+          </button>
+        </div>
+      `;
+      showToast(`${cat.name} is now Reserved — Pending Review!`);
+    }
+
+    // ---------------------------------------------------------
+    // 10. BOOKING & CHECKOUT
+    // ---------------------------------------------------------
+    function renderTimeSlots() {
+      const grid = document.getElementById('time-slot-grid');
+      if (!grid) return;
+      grid.innerHTML = TIME_SLOTS.map(s => {
+        const active = state.selectedSlot === s.time;
+        return `
+          <button onclick="selectTimeSlot('${s.time}')" class="p-3 rounded-2xl border-2 text-left transition-all ${
+            active ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-espresso/10 hover:border-terracotta'
+          }">
+            <div class="font-bold text-sm">${s.time}</div>
+            <div class="text-[10px] ${active ? 'text-cream/75' : 'text-sage font-semibold'}">${s.spots} spots left${s.quiet ? ' • Quiet' : ''}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTimeSlot(time) {
+      state.selectedSlot = time;
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    function changeGuestCount(delta) {
+      state.guestCount = Math.max(1, Math.min(4, state.guestCount + delta));
+      document.getElementById('guest-count').textContent = state.guestCount;
+      updateBookingSummary();
+    }
+
+    function populateCatSelect() {
+      const sel = document.getElementById('book-cat-select');
+      if (!sel) return;
+      sel.innerHTML = ALL_CATS.map(c => `<option value="${c.id}" ${c.id === state.selectedCatId ? 'selected' : ''}>${c.name} — ${c.breed} (${c.matchScore}% Match)</option>`).join('');
+    }
+
+    function updateBookingSummary() {
+      const dateVal = document.getElementById('book-date')?.value || 'Tomorrow';
+      const catId = document.getElementById('book-cat-select')?.value || 'bill';
+      const cat = ALL_CATS.find(c => c.id === catId) || ALL_CATS[0];
+      const total = state.guestCount * 12;
+
+      document.getElementById('summary-date').textContent = dateVal;
+      document.getElementById('summary-slot').textContent = `${state.selectedSlot} (60 min)`;
+      document.getElementById('summary-cat').textContent = cat.name;
+      document.getElementById('summary-guests').textContent = `${state.guestCount} × €12`;
+      document.getElementById('summary-total').textContent = `€${total}`;
+    }
+
+    function completeBooking(method) {
+      const dateVal = document.getElementById('book-date').value || 'Saturday';
+      const catId = document.getElementById('book-cat-select').value || 'bill';
+      const cat = ALL_CATS.find(c => c.id === catId) || ALL_CATS[0];
+      const name = document.getElementById('book-name').value || 'Friend';
+
+      document.getElementById('booking-form-wrapper').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+
+      const refCode = `HOPE-${cat.name.toUpperCase().slice(0,3)}-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('confirm-code').textContent = refCode;
+      document.getElementById('confirm-subtitle').textContent = `Paid €${state.guestCount * 12} via ${method}. Show this QR code at the coffee bar.`;
+
+      // Generate clean crisp SVG QR code
+      document.getElementById('qr-svg-container').innerHTML = generateSVGQR();
+
+      // Populate realistic WhatsApp preview
+      document.getElementById('whatsapp-preview-text').innerHTML = `
+        Hi ${name}! Your coffee date table is confirmed for <strong>${dateVal} at ${state.selectedSlot}</strong>! ☕🐾<br/><br/>
+        Based on your vibe, our AI Wingman says you should introduce yourself to <strong>${cat.name}</strong> (near the ${cat.spot}).<br/><br/>
+        <strong>Vibe:</strong> ${cat.vibe}<br/>
+        <strong>Independence:</strong> ${cat.independence}<br/>
+        <strong>Fair Warning:</strong> ${cat.fairWarning}
+      `;
+      showToast('Coffee Date confirmed! Check your WhatsApp preview.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetBooking() {
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      document.getElementById('booking-form-wrapper').classList.remove('hidden');
+    }
+
+    function generateSVGQR() {
+      // Crisp deterministic decorative QR SVG for prototype confirmation
+      const size = 21;
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inCorner =
+            (r < 7 && c < 7) ||
+            (r < 7 && c >= size - 7) ||
+            (r >= size - 7 && c < 7);
+          let fill = false;
+          if (inCorner) {
+            const rr = r >= size - 7 ? r - (size - 7) : r;
+            const cc = c >= size - 7 ? c - (size - 7) : c;
+            fill = rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
+          } else {
+            fill = ((r * 7 + c * 13 + r * c) % 3 === 0);
+          }
+          if (fill) {
+            rects += `<rect x="${c * 10}" y="${r * 10}" width="9" height="9" rx="1.5" fill="#2D1E17"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${size * 10} ${size * 10}" class="w-full h-full">${rects}</svg>`;
+    }
+
+    // ---------------------------------------------------------
+    // 11. SHELTERS & KIND HEALTH TOGGLE
+    // ---------------------------------------------------------
+    function switchPlatformTab(tab) {
+      const sBtn = document.getElementById('toggle-shelters-btn');
+      const hBtn = document.getElementById('toggle-health-btn');
+      const sBox = document.getElementById('platform-shelters');
+      const hBox = document.getElementById('platform-health');
+
+      if (tab === 'shelters') {
+        sBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream transition-all';
+        hBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-espresso transition-all';
+        sBox.classList.remove('hidden');
+        hBox.classList.add('hidden');
+      } else {
+        hBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream transition-all';
+        sBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-espresso transition-all';
+        hBox.classList.remove('hidden');
+        sBox.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
